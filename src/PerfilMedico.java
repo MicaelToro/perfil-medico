@@ -82,7 +82,6 @@ public class PerfilMedico {
         this.peso = peso;
         this.altura = altura;
     }
-
 public int calcularEdad(){
 int anioActual = 2026;
 int mesActual = 4;

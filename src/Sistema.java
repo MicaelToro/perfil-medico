@@ -58,4 +58,32 @@ public void ImprimirDatos(PerfilMedico perfilmedico){
     System.out.println("Altura: " + perfilmedico.getAltura());
 
 }
+    public void imprimirFMC(PerfilMedico perfil) {
+        System.out.println("\n>>> CÁLCULO DE FRECUENCIA CARDÍACA MÁXIMA");
+        System.out.println("La FMC para " + perfil.getNombre() + " es: " + PerfilMedico.Salud() + " lpm.");
+    }
+
+    // Método para la Opción 3 del menú
+    public void imprimirIMC(PerfilMedico perfil) {
+        System.out.println("\n>>> CÁLCULO DE ÍNDICE DE MASA CORPORAL");
+        // Usamos printf para que solo salgan 2 decimales
+        System.out.printf("El IMC de %s es: %.2f%n", perfil.getNombre(), perfil.CalcularImc());
+    }
+
+    // Método para la Opción 4 del menú
+    public void imprimirEdad(PerfilMedico perfil) {
+        System.out.println("\n>>> CÁLCULO DE EDAD");
+        System.out.println("La edad actual según la fecha de nacimiento es: " + perfil.calcularEdad() + " años.");
+    }
+
+    // Método para la Opción 5 del menú
+    public void imprimirRangoFC(PerfilMedico perfil) {
+        int fmc = perfil.calcularFMC();
+        double min = fmc * 0.50;
+        double max = fmc * 0.85;
+
+        System.out.println("\n>>> RANGO DE FRECUENCIA CARDÍACA ESPERADA (50% - 85%)");
+        System.out.printf("Rango mínimo: %.1f lpm%n", min);
+        System.out.printf("Rango máximo: %.1f lpm%n", max);
+    }
 }
